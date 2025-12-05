@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peñaranda Tourist Spot</title>
+
+ 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" >
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="website icon" type="png" href="neust_logo.png">
+</head>
+<body class="dark-mode">
+  <header>
+    <div class="header-content">
+      <div class="logo-container">
+        <img class="custom-logo" src="logo.png" alt="Peñaranda Logo">
+        <div class="logo-text">
+          <h1>Peñaranda Explorer</h1>
+          <p>Discover the hidden gems of Nueva Ecija</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="theme-toggle">
+          <button class="theme-btn active" data-theme="dark">
+            <i class="fas fa-moon"></i> Dark
+          </button>
+          <button class="theme-btn" data-theme="light">
+            <i class="fas fa-sun"></i> Light
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-compass"></i> Explore Peñaranda</h2>
+      </div>
+
+      <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input id="searchInput" placeholder="Search for places, restaurants, landmarks...">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stat-card">
+          <div class="stat-value" id="totalSpots">8</div>
+          <div class="stat-label">Total Spots</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="nearbySpots">0</div>
+          <div class="stat-label">Near You</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="visitedSpots">0</div>
+          <div class="stat-label">Visited</div>
+        </div>
+      </div>
+
+      <div class="control-buttons">
+        <button class="btn btn-secondary" id="nearestBtn">
+          <i class="fas fa-star"></i> Find Nearest
+        </button>
+        <button class="btn btn-secondary" id="resetViewBtn">
+          <i class="fas fa-home"></i> Center Map
+        </button>
+        <button class="btn btn-secondary" id="clearRouteBtn">
+          <i class="fas fa-route"></i> Clear Route
+        </button>
+      </div>
+
+      <div class="status" id="status">
+        <i class="fas fa-info-circle"></i> Welcome to Peñaranda! Click any marker to see details.
+      </div>
+
+      <div class="route-info" id="routeInfo">
+        <div class="route-header">
+          <h3 class="route-title">Route Information</h3>
+          <button class="close-route" id="closeRouteBtn">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="route-details">
+          <div class="route-stat">
+            <div class="route-value" id="routeDistance">--</div>
+            <div class="route-label">Distance</div>
+          </div>
+          <div class="route-stat">
+            <div class="route-value" id="routeTime">--</div>
+            <div class="route-label">Time</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="map-wrap">
+      <div class="map-header">
+        <h2><i class="fas fa-map"></i> Interactive Map</h2>
+        <button class="detect-location-btn" id="locateBtnMap">
+          <i class="fas fa-location-crosshairs"></i> Detect My Location
+        </button>
+      </div>
+      
+      <div id="map"></div>
+
+      <div class="map-theme-controls">
+        <button class="map-theme-btn active" data-theme="dark" title="Dark Map">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="map-theme-btn" data-theme="light" title="Light Map">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="map-theme-btn" data-theme="satellite" title="Satellite View">
+          <i class="fas fa-satellite"></i>
+        </button>
+      </div>
+      
+      <div class="destination-panel" id="destinationPanel">
+        <div class="destination-header">
+          <h3><i class="fas fa-map-signs"></i> Destination Details</h3>
+          <button class="close-panel-btn" id="closePanelBtn">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="destination-body" id="destinationBody">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Modal for Fullscreen Viewing -->
+  <div class="image-modal" id="imageModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeImageModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <img class="modal-image" id="modalImage" alt="Fullscreen Image">
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Peñaranda Explorer</div>
+      <p class="footer-text">Your ultimate guide to exploring Peñaranda, Nueva Ecija</p>
+    </div>
+  </footer>
+
+  <!-- External Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+  
+  <!-- Our External Script -->
+  <script src="java.js"></script>
+</body>
+</html>
